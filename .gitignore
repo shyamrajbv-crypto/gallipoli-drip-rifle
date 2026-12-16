@@ -1,0 +1,5 @@
+node_modules/
+out/
+voice/voice_44k.wav
+voice/mix_raw.wav
+.env
