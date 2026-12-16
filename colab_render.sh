@@ -60,7 +60,15 @@ if [ -z "$GL_FLAG" ]; then
   exit 1
 fi
 
-if [ "$MODE" = "preview" ]; then
+if [ "$MODE" = "still" ]; then
+  STILL_FRAME="${STILL_FRAME:-0}"
+  if [ "$STILL_FRAME" != "0" ]; then
+    npx remotion still "$BUNDLE_DIR" Film "out/stills/preview.jpg" --frame="$STILL_FRAME" "$GL_FLAG" --image-format=jpeg --jpeg-quality=92
+  else
+    cp out/stills/p_0000.jpg out/stills/preview.jpg
+  fi
+  echo "STILL READY: out/stills/preview.jpg"
+elif [ "$MODE" = "preview" ]; then
   # 18 key frames covering all 11 shots (frame 0 already rendered during probe)
   FRAMES=(60 220 395 510 630 780 870 950 1035 1180 1368 1448 1570 1730 1930 2135 2260)
   for f in "${FRAMES[@]}"; do
