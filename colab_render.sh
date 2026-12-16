@@ -5,7 +5,7 @@ set -euo pipefail
 # MODE=preview (default): renders 18 key stills + preview_sheet.jpg for review
 # MODE=final: renders full 1080x1920 30fps MP4 with mixed audio
 
-MODE="${MODE:-preview}"
+MODE="${MODE:-still}"
 echo "=== Gallipoli Drip Rifle | Colab Runner (MODE=$MODE) ==="
 
 # 1. System dependencies (Node 20, pnpm, Chrome/WebGL/ANGLE libs, ffmpeg)
@@ -61,7 +61,7 @@ if [ -z "$GL_FLAG" ]; then
 fi
 
 if [ "$MODE" = "still" ]; then
-  STILL_FRAME="${STILL_FRAME:-0}"
+  STILL_FRAME="${STILL_FRAME:-66}"
   if [ "$STILL_FRAME" != "0" ]; then
     npx remotion still "$BUNDLE_DIR" Film "out/stills/preview.jpg" --frame="$STILL_FRAME" "$GL_FLAG" --image-format=jpeg --jpeg-quality=92
   else
